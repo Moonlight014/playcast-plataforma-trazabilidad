@@ -1,0 +1,489 @@
+html, body, #root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f7fa;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* utilidades de maquetación */
+.panel-section {
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.panel-section h4, .panel-section h5 {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+/* lista de niños */
+.child-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.child-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  transition: background .15s ease;
+}
+.child-row:hover { background: #edf2f7; }
+
+/* indicadores */
+.indicator-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #ffffff;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+.indicator-card .indicator-actions button { min-width: 48px; }
+
+/* encabezado de evaluacion */
+.evaluation-header {
+  background: #2b6cb0;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(43,108,176,0.25);
+}
+
+/* lista de videos */
+.video-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+}
+.video-row:hover { background: #f8fafc; }
+
+/* contenedor del reproductor de video embebido */
+.video-player {
+  background: #111; /* fondo oscuro para contraste sin recorte */
+  border: 1px solid #2d3748;
+  border-radius: 6px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden; /* evita scroll interno */
+}
+.video-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+/* progreso de reproduccion de video */
+.video-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.video-progress-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: linear-gradient(90deg,#3182ce,#63b3ed);
+  transition: width 0.25s ease;
+}
+
+/* separador sutil */
+.separator-label {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  color: #718096;
+  margin: 12px 0 4px;
+}
+
+/* tarjetas del dashboard */
+.dash-card {
+  background: #fff;
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  position: relative;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.dash-card:hover {
+  box-shadow: 0 6px 14px -6px rgba(0,0,0,0.12), 0 4px 6px rgba(0,0,0,0.07);
+  transform: translateY(-2px);
+}
+.dash-card h3, .dash-card h4, .dash-card h5 {
+  margin-top: 0;
+  font-weight: 600;
+}
+.dash-metric-value {
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.dash-subtle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  font-weight: 600;
+  color: #5a6b85;
+}
+.dash-list-item {
+  border: 1px solid #e3e9f1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafbfd;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background .15s ease, border-color .15s ease;
+}
+.dash-list-item:hover {
+  background: #f2f6fb;
+  border-color: #d0dae6;
+}
+.dash-list-item .item-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+}
+.dash-divider {
+  height: 1px;
+  background: linear-gradient(90deg,rgba(0,0,0,0.05),rgba(0,0,0,0));
+  margin: 14px 0;
+}
+.dash-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+}
+
+/* modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200; /* subir por encima de la sidebar/toggle */
+}
+.modal-card {
+  width: min(900px, 92vw);
+  max-height: 86vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.modal-card .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.modal-card .modal-body { padding: 14px 16px; }
+.modal-card .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* barra lateral (comportamiento responsivo básico) */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg,#15324a,#0f2740);
+  color: #fff;
+  padding: 20px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1040;
+  transition: transform .25s ease, width .2s ease;
+}
+.sidebar.collapsed { width: 64px }
+.sidebar .nav-link { color: rgba(255,255,255,0.9); padding: 8px 6px; border-radius: 6px; display: flex; align-items: center }
+.sidebar .nav-link:hover { background: rgba(255,255,255,0.03); color: #fff }
+.sidebar .nav-link.active { background: rgba(255,255,255,0.06); color: #fff }
+.main-content { margin-left: 240px; padding: 28px }
+.main-content.collapsed { margin-left: 64px }
+
+/* helper responsivo para galería de videos */
+.video-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px }
+
+/* ajustes para pantallas pequeñas */
+@media (max-width: 767px) {
+  .sidebar { transform: translateX(-110%); position: fixed; width: 280px }
+  .sidebar.show { transform: translateX(0%); box-shadow: 0 20px 40px rgba(0,0,0,0.4); z-index: 1111 }
+  .main-content { margin-left: 0; padding: 18px }
+  .dash-grid { grid-template-columns: 1fr }
+  .video-gallery { grid-template-columns: 1fr }
+  .modal-card { width: 95vw !important; height: auto !important; max-height: 92vh; border-radius: 8px }
+  .modal-card .modal-body { padding: 0 }
+  .panel-section { padding: 12px }
+}
+
+/* envolver filtros en pantallas pequeñas para evitar desbordes */
+@media (max-width: 767px) {
+  .responsive-filters { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .responsive-filters .filter-item { width: 100%; min-width: 0 !important; }
+  .responsive-filters .filter-item .form-label { display: block; margin-bottom: 6px }
+  .responsive-filters .filter-item-auto { width: 100%; display: flex; justify-content: flex-end }
+  .responsive-filters .filter-item-auto .btn { width: auto }
+}
+
+/* ajustes responsivos para modal de video */
+.modal-card-video {
+  width: min(960px, 96vw);
+  max-width: 96vw;
+  padding: 0.5rem 0.5rem 0.75rem 0.5rem;
+}
+.modal-card-video .modal-header { padding: 0.75rem 1rem; }
+.modal-card-video .modal-body { padding: 0.5rem 1rem; }
+
+/* video responsivo: ajustar al ancho sin exceder la altura de la ventana */
+.modal-card-video .responsive-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 160px); /* leave space for header/footer */
+  background: #000;
+}
+
+@media (orientation: landscape) and (max-height: 700px) {
+  .modal-card-video .responsive-video {
+    max-height: calc(100vh - 120px);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-card-video { width: 98vw; margin: 0 1vw; }
+  .modal-card-video .responsive-video { max-height: calc(100vh - 140px); }
+}
+
+/* En móviles mantener el modal centrado y contenido (no forzar fullscreen) */
+@media (max-width: 767px) {
+  .modal-card-video {
+    /* Más grande: casi ancho completo con margen mínimo */
+    width: calc(100vw - 12px);
+    max-width: 98vw;
+    margin: 3vh auto;
+    max-height: 97vh; /* permitir más altura visible */
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 14px 44px rgba(0,0,0,0.45);
+  }
+  .modal-card-video .modal-header { padding: 10px 12px; z-index: 2 }
+  .modal-card-video .modal-body {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    flex: 1 1 auto;
+    min-height: 40vh;
+  }
+  .modal-card-video .responsive-video {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 100px); /* dar más espacio al video */
+    object-fit: contain;
+    display: block;
+  }
+  .modal-card-video .modal-actions { padding: 8px 12px; }
+}
+
+/* Ajustes específicos para la vista de Registro en móvil: más espacio y stacking */
+@media (max-width: 767px) {
+  .panel-section { padding: 16px; border-radius: 10px; }
+  .panel-section .d-flex.justify-content-between { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .panel-section .form-label { margin-bottom: 6px; display: block; }
+  .panel-section .text-muted { margin-bottom: 8px; }
+  .panel-section .btn { min-width: 120px }
+  .panel-section input.form-control, .panel-section .form-select { width: 100%; box-sizing: border-box }
+  .video-row, .child-row { padding: 10px; border-radius: 8px }
+  .indicator-card { padding: 10px }
+  .modal-card { width: 95vw !important; }
+  .panel-section .small { line-height: 1.4 }
+  /* asegurar que botones importantes queden en línea pero con espacio */
+  .panel-section .d-flex.flex-wrap.gap-2 { gap: 0.5rem }
+}
+
+/* Ajustes puntuales para el área de subida de evidencia en móvil */
+@media (max-width: 767px) {
+  /* archivo input más claro y con espacio */
+  .panel-section input[type="file"].form-control {
+    padding: .5rem .6rem;
+    border-radius: .5rem;
+    background: #fff;
+    margin-bottom: .5rem;
+  }
+  /* agrupar botones en columna para tocado más fácil */
+  .panel-section > .d-flex.flex-wrap.gap-2,
+  .panel-section .d-flex.flex-wrap.gap-2 {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+  .panel-section .d-flex.flex-wrap.gap-2 .btn {
+    width: 100%;
+  }
+
+  /* progreso más visible */
+  .panel-section .progress { height: 12px; border-radius: 8px; overflow: hidden; margin-top: .5rem; margin-bottom: .5rem }
+  .panel-section .progress .progress-bar { height: 100%; }
+
+  /* lista de videos: separar items y que los botones se ajusten */
+  .panel-section > div[style] > div > .video-row, /* contenedor dinámico de la lista de videos */
+  .panel-section .video-row {
+    display: flex; flex-direction: column; gap: .5rem; padding: .75rem; background: #fff; border-radius: 8px; margin-bottom: .6rem;
+  }
+  .panel-section .video-row .fw-semibold { font-size: .95rem }
+  .panel-section .video-row .d-flex { justify-content: flex-end }
+
+  /* espaciado de badge y texto pequeño */
+  .panel-section .small.text-muted { display: block; margin-top: .35rem }
+}
+
+/* asegurar que en móvil se muestren y envuelvan los campos 'resultado' y 'descripcion' dentro de la celda del código */
+@media (max-width: 767px) {
+  .table td .mobile-meta {
+    display: block;
+    color: #6c757d;
+    font-size: 0.9rem;
+    white-space: normal;
+    overflow: visible;
+    margin-top: 0.18rem;
+  }
+  /* permitir que la primera columna use líneas múltiples sin cortar */
+  .table td { white-space: normal; }
+}
+
+/* estilo específico para la tabla de Indicadores en móvil: apilar filas como tarjetas */
+@media (max-width: 767px) {
+  /* mantener la estructura de tabla en móvil y permitir scroll horizontal */
+  .indicadores-table thead { display: table-header-group; }
+  .indicadores-table tbody tr { display: table-row; border: none; margin: 0; padding: 0; background: transparent; }
+  .indicadores-table tbody tr td { display: table-cell; padding: .6rem .75rem; vertical-align: top; }
+  .indicadores-table tbody tr td .btn-group { display: inline-flex; gap: 6px; justify-content: flex-end; }
+  .indicadores-table tbody tr td .fw-semibold { display: block; margin-bottom: 4px; }
+  /* ocultar la fila extra d-lg-none ahora que mostramos todas las columnas */
+  .indicadores-table tbody tr.d-lg-none { display: none; }
+  /* forzar que las columnas que estaban ocultas en móvil se muestren dentro de esta tabla */
+  .indicadores-table .d-none.d-md-table-cell, .indicadores-table .d-none.d-lg-table-cell { display: table-cell !important; }
+  /* permitir scroll horizontal para no romper el layout */
+  .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* estilos para el detalle colapsable */
+@media (max-width: 767px) {
+  .indicator-details summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: #0d6efd;
+    padding: 6px 0;
+  }
+  .indicator-details summary::-webkit-details-marker { display: none; }
+  .indicator-details summary:after {
+    content: ' ▾';
+    font-weight: 600;
+    color: #0d6efd;
+  }
+  .indicator-details[open] summary:after { content: ' ▴'; }
+  .indicator-details { padding-top: 6px }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .dash-grid { grid-template-columns: repeat(auto-fit, minmax(220px,1fr)) }
+  .panel-section { padding: 14px }
+}
+
+/* asegurar que formularios y botones escalen en pantallas pequeñas */
+input.form-control, .form-select, .btn { font-size: 0.95rem }
+
+/* fondo que aparece cuando el sidebar está abierto en móvil; colocado debajo del sidebar pero encima del contenido */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.28);
+  z-index: 1105;
+}
+
+/* catalogo de Indicadores - filtros responsive */
+.filters-row { width: 100%; }
+.filters-controls { display: flex; gap: 0.5rem; align-items: center; flex: 1 1 auto; flex-wrap: wrap }
+.filters-controls .input-group { flex: 1 1 220px; min-width: 0 }
+.filters-controls .form-select { flex: 0 1 170px; min-width: 120px }
+
+/* estilos específicos para los selects en la barra de filtros (desktop) */
+.filters-controls .form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23666' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.2rem;
+  border-radius: 0.375rem;
+}
+.filters-controls .form-select:focus {
+  box-shadow: 0 0 0 .18rem rgba(13,110,253,.12);
+  border-color: #4c51bf;
+  outline: none;
+}
+.filters-controls .btn { flex: 0 0 auto }
+
+@media (max-width: 767px) {
+  .filters-controls { flex-direction: column; gap: 0.5rem }
+  .filters-controls .input-group, .filters-controls .form-select, .filters-controls .btn { flex: 1 1 100%; width: 100% }
+  .filters-row > div:last-child { margin-top: 0.5rem }
+  .filters-row .btn.btn-primary { width: 100% }
+}
+
+/* prevenir que el toggle del sidebar móvil se superponga al título de la página */
+@media (max-width: 991.98px) {
+  /* dejar espacio a la izquierda para el botón toggle fijo */
+  .main-content header .h2 {
+    padding-left: 3.25rem;
+  }
+  /* también mover ligeramente los subtítulos sutiles para evitar superposición */
+  .dash-subtle, .panel-section h4, .panel-section h5 {
+    padding-left: 3.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content header .h2 { padding-left: 3.5rem; font-size: 1.15rem }
+}
+

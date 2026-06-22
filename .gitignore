@@ -1,0 +1,80 @@
+# -------------------------
+# .gitignore para PlayCast
+# Estricto: evita subir dependencias, secretos, dumps y archivos locales
+# -------------------------
+
+# Node & paquetes
+node_modules/
+**/node_modules/
+
+# Next / Vite / builds
+.next/
+/client/.next/
+/server/dist/
+/client/dist/
+dist/
+build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Entornos y secretos
+# Ignorar cualquier archivo .env local, pero mantener .env.example en el repo
+.env*
+!.env.example
+
+# Basados en base de datos / volcados locales
+*.sql
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.pg_dump
+
+# Carpeta de backups y contenido histórico local
+/backup/
+/old php/
+
+# Archivos temporales / cache
+.cache/
+tmp/
+temp/
+.parcel-cache/
+
+# IDEs / editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+# Cobertura y pruebas
+coverage/
+.nyc_output/
+
+# Subidas locales y assets generados
+/uploads/
+/local_video_system/uploads/
+
+# Ignorar archivos Markdown del directorio raíz excepto README.md
+/*.md
+!/README.md
+
+# Scripts y secretos locales
+/scripts/.env
+/scripts/*.local.json
+
+# Otros archivos generados o caches
+.cache-loader
+.turbo
+.vercel
+.vercel/
+/.history/
+

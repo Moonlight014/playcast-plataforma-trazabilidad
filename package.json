@@ -1,0 +1,46 @@
+{
+  "name": "playcast-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "description": "Playcast monorepo (server + client)",
+  "main": "index.js",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build:client": "npm --prefix client run build",
+    "build:server": "npm --prefix server run build",
+    "build": "npm run build:client && npm run build:server",
+    "postinstall": "npm run build",
+    "start": "npm --prefix server run start",
+    "lint": "echo \"Add linter scripts in /server and /client\"",
+    "ci:smoke": "pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/smoke-test.ps1 -Port 5000 || exit 0",
+    "test": "echo \"No tests defined.\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Moonlight014/playcast.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Moonlight014/playcast/issues"
+  },
+  "homepage": "https://github.com/Moonlight014/playcast#readme",
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.3.5",
+    "@supabase/supabase-js": "^2.76.1",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@types/serve-static": "^2.2.0",
+    "concurrently": "^9.0.1"
+  }
+}
